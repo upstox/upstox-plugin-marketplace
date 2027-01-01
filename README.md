@@ -67,6 +67,23 @@ The `upstox-mcp` plugin connects Claude to the hosted [Upstox MCP server](https:
 
 Use `upstox-mcp` when you want to **analyze and ask questions** about your account; use `upstox-skill` when you want an agent to **build and run trading workflows**.
 
+### From analysis to an order
+
+When both plugins are installed, keep a request for information separate
+from a request to act. The following examples illustrate the distinction.
+
+| User request | Expected response |
+| --- | --- |
+| "What would the margin be for 10 units?" | Return an estimate only. The question does not authorize an order. |
+| "Looks good" after an estimate | Clarify whether the user wants an order preview. Do not submit one. |
+| "Change the quantity to 15" after a preview | Revalidate and show the revised preview. Ask for fresh confirmation before submission. |
+| "Never mind" before submission | Stop. If the user later returns to the same terms, request a new confirmation. |
+
+The read-only MCP connection cannot place orders. For the trading skill,
+follow the [order confirmation rules](https://github.com/upstox/upstox-skills/blob/master/skills/upstox/SKILL.md)
+for placement, modification and cancellation. A successful pre-trade check
+alone does not establish user intent.
+
 ## Available plugins
 
 | Plugin | Description | Source |
